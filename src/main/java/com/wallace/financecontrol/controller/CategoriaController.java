@@ -1,6 +1,7 @@
 package com.wallace.financecontrol.controller;
 
-import com.wallace.financecontrol.entity.Categoria;
+import com.wallace.financecontrol.dto.CategoriaRequestDTO;
+import com.wallace.financecontrol.dto.CategoriaResponseDTO;
 import com.wallace.financecontrol.service.CategoriaService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +18,17 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public Categoria salvar(@RequestBody Categoria categoria) {
-        return service.salvar(categoria);
+    public CategoriaResponseDTO salvar(@RequestBody CategoriaRequestDTO dto) {
+        return service.salvar(dto);
     }
 
     @GetMapping
-    public List<Categoria> listar() {
+    public List<CategoriaResponseDTO> listar() {
         return service.listar();
+    }
+
+    @GetMapping("/{id}")
+    public CategoriaResponseDTO buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id);
     }
 }
